@@ -2,10 +2,10 @@
 - [x] Pages: home, resources, booking, my bookings, admin, sign-in
 - [x] REST API and booking rules
 - [x] Separate Admin login and User login, as in the PDF
-- [ ] Demo passwords: waits on the user saving stronger ADMIN_PASSWORD and STUDENT_PASSWORD (the first ones were refused as too easy to guess)
+- [ ] Shared demo passwords (optional): waits on the user saving stronger ones
 - [x] Booking rules checked in the database, pages checked with sample data
-- [ ] Full run with two real accounts: waits on the demo passwords
+- [ ] Full run with two real accounts: waits on the owner signing in and one student account
 - [x] Explain each step and its technology
 - [x] Use the PDF title on the home page
 - [x] Admin login accepts the owner's own Google or email account
-- [ ] Make the project owner the admin: waits on her email address
+- [x] Make the project owner the admin
