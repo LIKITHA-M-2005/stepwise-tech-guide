@@ -47,20 +47,27 @@ export function SiteHeader() {
             Admin
           </Link>
         </nav>
-        {user ? (
-          <Button variant="secondary" size="sm" onClick={signOut} title={user.email}>
-            Sign out
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" size="sm" asChild>
+            <Link to="/auth" search={user ? { switch: true } : {}}>
+              User login
+            </Link>
           </Button>
-        ) : (
-          <div className="flex gap-2">
-            <Button variant="secondary" size="sm" asChild>
-              <Link to="/auth">User login</Link>
+          <Button size="sm" asChild className="bg-busy text-busy-foreground hover:bg-busy/90">
+            <Link to="/admin-login">Admin login</Link>
+          </Button>
+          {user && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={signOut}
+              title={user.email}
+              className="hover:bg-board-foreground/10 hover:text-board-foreground"
+            >
+              Sign out
             </Button>
-            <Button size="sm" asChild className="bg-busy text-busy-foreground hover:bg-busy/90">
-              <Link to="/admin-login">Admin login</Link>
-            </Button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </header>
   );

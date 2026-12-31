@@ -1,7 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { SocialButtons } from "@/components/campus/social-buttons";
+import { SignedInNotice } from "@/components/campus/signed-in-notice";
+import { SocialButtons, socialParams } from "@/components/campus/social-buttons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,9 +15,10 @@ const safePath = (value: unknown) =>
   typeof value === "string" && /^\/(?![/\\])/.test(value) ? value : undefined;
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (search: Record<string, unknown>): { redirect?: string } => {
+  validateSearch: (search: Record<string, unknown>): { redirect?: string; switch?: boolean } => {
     const redirect = safePath(search["redirect"]);
-    return redirect ? { redirect } : {};
+    // Set when someone already signed in opens this page to act as a user.
+    return { ...(redirect && { redirect }), ...(search["switch"] === true && { switch: true }) };
   },
   head: () => pageHead("User login | Smart Campus", "Sign in to request and follow bookings."),
   component: Auth,
@@ -31,7 +33,8 @@ const titles: Record<Mode, string> = {
 
 function Auth() {
   const router = useRouter();
-  const { redirect } = Route.useSearch();
+  const queryClient = useQueryClient();
+  const { redirect, switch: switching } = Route.useSearch();
   const { data: user } = useQuery(userQuery);
   const [mode, setMode] = useState<Mode>("in");
   const [name, setName] = useState("");
@@ -45,11 +48,22 @@ function Auth() {
     if (redirect) sessionStorage.setItem(RETURN_KEY, redirect);
   }, [redirect]);
   useEffect(() => {
-    if (!user) return;
+    if (!user || switching) return;
     const target = redirect ?? safePath(sessionStorage.getItem(RETURN_KEY)) ?? "/my-bookings";
     sessionStorage.removeItem(RETURN_KEY);
     router.history.replace(target);
-  }, [user, redirect, router]);
+  }, [user, redirect, switching, router]);
+
+  // While switching, the effect above stays off, so a finished sign-in moves on from here.
+  function openBookings() {
+    queryClient.removeQueries({ queryKey: ["admin"] });
+    queryClient.removeQueries({ queryKey: ["bookings"] });
+    router.history.replace("/my-bookings");
+  }
+  /** An unfinished admin sign-in must not send this user to the admin page. */
+  function forgetReturn() {
+    if (!redirect) sessionStorage.removeItem(RETURN_KEY);
+  }
 
   function switchTo(next: Mode) {
     setMode(next);
@@ -60,11 +74,15 @@ function Auth() {
   async function social(provider: "google" | "lovable") {
     setError("");
     setBusy(true);
+    forgetReturn();
     const result = await lovable.auth.signInWithOAuth(provider, {
       redirect_uri: `${window.location.origin}/auth`,
+      ...socialParams(provider),
     });
     if (result.error) setError("Sign-in did not finish. Please try again.");
-    if (!result.redirected) setBusy(false);
+    if (result.redirected) return;
+    setBusy(false);
+    if (switching && !result.error) openBookings();
   }
 
   async function submit(event: FormEvent) {
@@ -72,13 +90,17 @@ function Auth() {
     setBusy(true);
     setError("");
     setNotice("");
+    forgetReturn();
+    let signedIn = false;
     if (mode === "in") {
       if (email.includes("@")) {
         const { error: failure } = await supabase.auth.signInWithPassword({ email, password });
         if (failure) setError(failure.message);
+        else signedIn = true;
       } else {
-        await signInWithUsername(email, password).catch((failure: Error) =>
-          setError(failure.message),
+        await signInWithUsername(email, password).then(
+          () => (signedIn = true),
+          (failure: Error) => setError(failure.message),
         );
       }
     } else if (mode === "up") {
@@ -92,6 +114,7 @@ function Auth() {
       });
       if (failure) setError(failure.message);
       else if (!data.session) setNotice("Check your email and open the link to finish signing up.");
+      else signedIn = true;
     } else {
       const { error: failure } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${window.location.origin}/reset-password`,
@@ -100,6 +123,7 @@ function Auth() {
       else setNotice("If that email has an account, a reset link is on its way.");
     }
     setBusy(false);
+    if (switching && signedIn) openBookings();
   }
 
   return (
@@ -109,6 +133,9 @@ function Auth() {
         <p className="mt-2 text-muted-foreground">
           For students and faculty: request a resource and follow your bookings.
         </p>
+      )}
+      {user && switching && mode === "in" && !busy && (
+        <SignedInNotice email={user.email} action="Continue as a user" onContinue={openBookings} />
       )}
       {mode !== "forgot" && (
         <>

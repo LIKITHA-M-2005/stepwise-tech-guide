@@ -1,13 +1,14 @@
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { SocialButtons } from "@/components/campus/social-buttons";
+import { SignedInNotice } from "@/components/campus/signed-in-notice";
+import { SocialButtons, socialParams } from "@/components/campus/social-buttons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { lovable } from "@/integrations/lovable";
 import { supabase } from "@/integrations/supabase/client";
-import { RETURN_KEY, signInWithUsername } from "@/lib/api";
+import { RETURN_KEY, signInWithUsername, userQuery } from "@/lib/api";
 import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/admin-login")({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/admin-login")({
 function AdminLogin() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { data: user } = useQuery(userQuery);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -37,6 +39,7 @@ function AdminLogin() {
     sessionStorage.setItem(RETURN_KEY, "/admin");
     const result = await lovable.auth.signInWithOAuth(provider, {
       redirect_uri: `${window.location.origin}/auth`,
+      ...socialParams(provider),
     });
     if (result.redirected) return;
     sessionStorage.removeItem(RETURN_KEY);
@@ -76,6 +79,9 @@ function AdminLogin() {
     <div className="mx-auto max-w-sm px-4 py-14">
       <h1 className="text-3xl">Admin login</h1>
       <p className="mt-2 text-muted-foreground">Approve or reject requests and manage resources.</p>
+      {user && !busy && (
+        <SignedInNotice email={user.email} action="Open the admin page" onContinue={openAdmin} />
+      )}
       <SocialButtons disabled={busy} onChoose={social} />
       <p className="my-6 text-center text-sm text-muted-foreground">or use your password</p>
       <form onSubmit={submit} className="space-y-4">

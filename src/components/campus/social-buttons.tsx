@@ -1,6 +1,10 @@
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { Button } from "@/components/ui/button";
 
+/** Makes Google ask which account to use, so one person can switch between two. */
+export const socialParams = (provider: "google" | "lovable") =>
+  provider === "google" ? { extraParams: { prompt: "select_account" } } : {};
+
 export function SocialButtons({
   disabled,
   onChoose,
