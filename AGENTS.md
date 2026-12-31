@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The browser reaches the backend through REST routes in `src/routes/api/` with `fetch` (`src/lib/api.ts`), not server functions: the workshop teaches REST and inspects raw responses.
+- Booking rules (overlap, status changes) are enforced in PostgreSQL constraints and triggers; API routes only translate errors to HTTP codes, so no path can bypass them.
+- Admins come from `user_roles`, granted through the private `admin_emails` list by `claim_admin()`, so no admin password exists in code.

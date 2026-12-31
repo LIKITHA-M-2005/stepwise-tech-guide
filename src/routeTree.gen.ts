@@ -10,33 +10,266 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedMyBookingsRouteImport } from './routes/_authenticated/my-bookings'
+import { Route as ApiAvailabilityRouteImport } from './routes/api/availability'
+import { Route as BookResourceIdRouteImport } from './routes/book.$resourceId'
+import { Route as ApiAdminSummaryRouteImport } from './routes/api/admin/summary'
+import { Route as ApiBookingsIndexRouteImport } from './routes/api/bookings/index'
+import { Route as ApiBookingsMineRouteImport } from './routes/api/bookings/mine'
+import { Route as ApiResourcesIndexRouteImport } from './routes/api/resources/index'
+import { Route as ApiAdminBookingsIndexRouteImport } from './routes/api/admin/bookings/index'
+import { Route as ApiAdminResourcesIndexRouteImport } from './routes/api/admin/resources/index'
+import { Route as ApiAdminResourcesIdRouteImport } from './routes/api/admin/resources/$id'
+import { Route as ApiBookingsIdCancelRouteImport } from './routes/api/bookings/$id.cancel'
+import { Route as ApiResourcesIdAvailabilityRouteImport } from './routes/api/resources/$id.availability'
+import { Route as ApiAdminBookingsIdDecisionRouteImport } from './routes/api/admin/bookings/$id.decision'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMyBookingsRoute = AuthenticatedMyBookingsRouteImport.update({
+  id: '/my-bookings',
+  path: '/my-bookings',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiAvailabilityRoute = ApiAvailabilityRouteImport.update({
+  id: '/api/availability',
+  path: '/api/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookResourceIdRoute = BookResourceIdRouteImport.update({
+  id: '/book/$resourceId',
+  path: '/book/$resourceId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminSummaryRoute = ApiAdminSummaryRouteImport.update({
+  id: '/api/admin/summary',
+  path: '/api/admin/summary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBookingsIndexRoute = ApiBookingsIndexRouteImport.update({
+  id: '/api/bookings/',
+  path: '/api/bookings/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBookingsMineRoute = ApiBookingsMineRouteImport.update({
+  id: '/api/bookings/mine',
+  path: '/api/bookings/mine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiResourcesIndexRoute = ApiResourcesIndexRouteImport.update({
+  id: '/api/resources/',
+  path: '/api/resources/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminBookingsIndexRoute = ApiAdminBookingsIndexRouteImport.update({
+  id: '/api/admin/bookings/',
+  path: '/api/admin/bookings/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminResourcesIndexRoute = ApiAdminResourcesIndexRouteImport.update({
+  id: '/api/admin/resources/',
+  path: '/api/admin/resources/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminResourcesIdRoute = ApiAdminResourcesIdRouteImport.update({
+  id: '/api/admin/resources/$id',
+  path: '/api/admin/resources/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBookingsIdCancelRoute = ApiBookingsIdCancelRouteImport.update({
+  id: '/api/bookings/$id/cancel',
+  path: '/api/bookings/$id/cancel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiResourcesIdAvailabilityRoute =
+  ApiResourcesIdAvailabilityRouteImport.update({
+    id: '/api/resources/$id/availability',
+    path: '/api/resources/$id/availability',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminBookingsIdDecisionRoute =
+  ApiAdminBookingsIdDecisionRouteImport.update({
+    id: '/api/admin/bookings/$id/decision',
+    path: '/api/admin/bookings/$id/decision',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/resources': typeof ResourcesRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/my-bookings': typeof AuthenticatedMyBookingsRoute
+  '/api/availability': typeof ApiAvailabilityRoute
+  '/book/$resourceId': typeof BookResourceIdRoute
+  '/api/admin/summary': typeof ApiAdminSummaryRoute
+  '/api/bookings/mine': typeof ApiBookingsMineRoute
+  '/api/bookings/': typeof ApiBookingsIndexRoute
+  '/api/resources/': typeof ApiResourcesIndexRoute
+  '/api/admin/resources/$id': typeof ApiAdminResourcesIdRoute
+  '/api/bookings/$id/cancel': typeof ApiBookingsIdCancelRoute
+  '/api/resources/$id/availability': typeof ApiResourcesIdAvailabilityRoute
+  '/api/admin/bookings/': typeof ApiAdminBookingsIndexRoute
+  '/api/admin/resources/': typeof ApiAdminResourcesIndexRoute
+  '/api/admin/bookings/$id/decision': typeof ApiAdminBookingsIdDecisionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/resources': typeof ResourcesRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/my-bookings': typeof AuthenticatedMyBookingsRoute
+  '/api/availability': typeof ApiAvailabilityRoute
+  '/book/$resourceId': typeof BookResourceIdRoute
+  '/api/admin/summary': typeof ApiAdminSummaryRoute
+  '/api/bookings/mine': typeof ApiBookingsMineRoute
+  '/api/bookings': typeof ApiBookingsIndexRoute
+  '/api/resources': typeof ApiResourcesIndexRoute
+  '/api/admin/resources/$id': typeof ApiAdminResourcesIdRoute
+  '/api/bookings/$id/cancel': typeof ApiBookingsIdCancelRoute
+  '/api/resources/$id/availability': typeof ApiResourcesIdAvailabilityRoute
+  '/api/admin/bookings': typeof ApiAdminBookingsIndexRoute
+  '/api/admin/resources': typeof ApiAdminResourcesIndexRoute
+  '/api/admin/bookings/$id/decision': typeof ApiAdminBookingsIdDecisionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/resources': typeof ResourcesRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/my-bookings': typeof AuthenticatedMyBookingsRoute
+  '/api/availability': typeof ApiAvailabilityRoute
+  '/book/$resourceId': typeof BookResourceIdRoute
+  '/api/admin/summary': typeof ApiAdminSummaryRoute
+  '/api/bookings/mine': typeof ApiBookingsMineRoute
+  '/api/bookings/': typeof ApiBookingsIndexRoute
+  '/api/resources/': typeof ApiResourcesIndexRoute
+  '/api/admin/resources/$id': typeof ApiAdminResourcesIdRoute
+  '/api/bookings/$id/cancel': typeof ApiBookingsIdCancelRoute
+  '/api/resources/$id/availability': typeof ApiResourcesIdAvailabilityRoute
+  '/api/admin/bookings/': typeof ApiAdminBookingsIndexRoute
+  '/api/admin/resources/': typeof ApiAdminResourcesIndexRoute
+  '/api/admin/bookings/$id/decision': typeof ApiAdminBookingsIdDecisionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/resources'
+    | '/admin'
+    | '/my-bookings'
+    | '/api/availability'
+    | '/book/$resourceId'
+    | '/api/admin/summary'
+    | '/api/bookings/mine'
+    | '/api/bookings/'
+    | '/api/resources/'
+    | '/api/admin/resources/$id'
+    | '/api/bookings/$id/cancel'
+    | '/api/resources/$id/availability'
+    | '/api/admin/bookings/'
+    | '/api/admin/resources/'
+    | '/api/admin/bookings/$id/decision'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/resources'
+    | '/admin'
+    | '/my-bookings'
+    | '/api/availability'
+    | '/book/$resourceId'
+    | '/api/admin/summary'
+    | '/api/bookings/mine'
+    | '/api/bookings'
+    | '/api/resources'
+    | '/api/admin/resources/$id'
+    | '/api/bookings/$id/cancel'
+    | '/api/resources/$id/availability'
+    | '/api/admin/bookings'
+    | '/api/admin/resources'
+    | '/api/admin/bookings/$id/decision'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/resources'
+    | '/_authenticated/admin'
+    | '/_authenticated/my-bookings'
+    | '/api/availability'
+    | '/book/$resourceId'
+    | '/api/admin/summary'
+    | '/api/bookings/mine'
+    | '/api/bookings/'
+    | '/api/resources/'
+    | '/api/admin/resources/$id'
+    | '/api/bookings/$id/cancel'
+    | '/api/resources/$id/availability'
+    | '/api/admin/bookings/'
+    | '/api/admin/resources/'
+    | '/api/admin/bookings/$id/decision'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  ResourcesRoute: typeof ResourcesRoute
+  ApiAvailabilityRoute: typeof ApiAvailabilityRoute
+  BookResourceIdRoute: typeof BookResourceIdRoute
+  ApiAdminSummaryRoute: typeof ApiAdminSummaryRoute
+  ApiBookingsMineRoute: typeof ApiBookingsMineRoute
+  ApiBookingsIndexRoute: typeof ApiBookingsIndexRoute
+  ApiResourcesIndexRoute: typeof ApiResourcesIndexRoute
+  ApiAdminResourcesIdRoute: typeof ApiAdminResourcesIdRoute
+  ApiBookingsIdCancelRoute: typeof ApiBookingsIdCancelRoute
+  ApiResourcesIdAvailabilityRoute: typeof ApiResourcesIdAvailabilityRoute
+  ApiAdminBookingsIndexRoute: typeof ApiAdminBookingsIndexRoute
+  ApiAdminResourcesIndexRoute: typeof ApiAdminResourcesIndexRoute
+  ApiAdminBookingsIdDecisionRoute: typeof ApiAdminBookingsIdDecisionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +281,166 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-bookings': {
+      id: '/_authenticated/my-bookings'
+      path: '/my-bookings'
+      fullPath: '/my-bookings'
+      preLoaderRoute: typeof AuthenticatedMyBookingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/availability': {
+      id: '/api/availability'
+      path: '/api/availability'
+      fullPath: '/api/availability'
+      preLoaderRoute: typeof ApiAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book/$resourceId': {
+      id: '/book/$resourceId'
+      path: '/book/$resourceId'
+      fullPath: '/book/$resourceId'
+      preLoaderRoute: typeof BookResourceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/summary': {
+      id: '/api/admin/summary'
+      path: '/api/admin/summary'
+      fullPath: '/api/admin/summary'
+      preLoaderRoute: typeof ApiAdminSummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/bookings/': {
+      id: '/api/bookings/'
+      path: '/api/bookings'
+      fullPath: '/api/bookings/'
+      preLoaderRoute: typeof ApiBookingsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/bookings/mine': {
+      id: '/api/bookings/mine'
+      path: '/api/bookings/mine'
+      fullPath: '/api/bookings/mine'
+      preLoaderRoute: typeof ApiBookingsMineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/resources/': {
+      id: '/api/resources/'
+      path: '/api/resources'
+      fullPath: '/api/resources/'
+      preLoaderRoute: typeof ApiResourcesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/bookings/': {
+      id: '/api/admin/bookings/'
+      path: '/api/admin/bookings'
+      fullPath: '/api/admin/bookings/'
+      preLoaderRoute: typeof ApiAdminBookingsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/resources/': {
+      id: '/api/admin/resources/'
+      path: '/api/admin/resources'
+      fullPath: '/api/admin/resources/'
+      preLoaderRoute: typeof ApiAdminResourcesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/resources/$id': {
+      id: '/api/admin/resources/$id'
+      path: '/api/admin/resources/$id'
+      fullPath: '/api/admin/resources/$id'
+      preLoaderRoute: typeof ApiAdminResourcesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/bookings/$id/cancel': {
+      id: '/api/bookings/$id/cancel'
+      path: '/api/bookings/$id/cancel'
+      fullPath: '/api/bookings/$id/cancel'
+      preLoaderRoute: typeof ApiBookingsIdCancelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/resources/$id/availability': {
+      id: '/api/resources/$id/availability'
+      path: '/api/resources/$id/availability'
+      fullPath: '/api/resources/$id/availability'
+      preLoaderRoute: typeof ApiResourcesIdAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/bookings/$id/decision': {
+      id: '/api/admin/bookings/$id/decision'
+      path: '/api/admin/bookings/$id/decision'
+      fullPath: '/api/admin/bookings/$id/decision'
+      preLoaderRoute: typeof ApiAdminBookingsIdDecisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedMyBookingsRoute: typeof AuthenticatedMyBookingsRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedMyBookingsRoute: AuthenticatedMyBookingsRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  ResourcesRoute: ResourcesRoute,
+  ApiAvailabilityRoute: ApiAvailabilityRoute,
+  BookResourceIdRoute: BookResourceIdRoute,
+  ApiAdminSummaryRoute: ApiAdminSummaryRoute,
+  ApiBookingsMineRoute: ApiBookingsMineRoute,
+  ApiBookingsIndexRoute: ApiBookingsIndexRoute,
+  ApiResourcesIndexRoute: ApiResourcesIndexRoute,
+  ApiAdminResourcesIdRoute: ApiAdminResourcesIdRoute,
+  ApiBookingsIdCancelRoute: ApiBookingsIdCancelRoute,
+  ApiResourcesIdAvailabilityRoute: ApiResourcesIdAvailabilityRoute,
+  ApiAdminBookingsIndexRoute: ApiAdminBookingsIndexRoute,
+  ApiAdminResourcesIndexRoute: ApiAdminResourcesIndexRoute,
+  ApiAdminBookingsIdDecisionRoute: ApiAdminBookingsIdDecisionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
