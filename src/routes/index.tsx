@@ -7,7 +7,7 @@ import { pageHead } from "@/lib/head";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "Smart Campus: book halls, labs and equipment",
+      "Smart Campus Resource Management System",
       "See which college halls, classrooms, labs and equipment are free today, and request a booking.",
     ),
   component: Home,
@@ -25,8 +25,8 @@ function Home() {
     <>
       <section className="bg-board text-board-foreground">
         <div className="mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-20">
-          <h1 className="max-w-3xl text-4xl leading-[1.05] sm:text-6xl">
-            Is the seminar hall free?
+          <h1 className="max-w-4xl text-4xl leading-[1.05] sm:text-6xl">
+            Smart Campus Resource Management System
           </h1>
           <p className="mt-5 max-w-xl text-lg text-board-muted">
             Check halls, classrooms, labs and projectors in one place, then request the time you

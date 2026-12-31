@@ -84,13 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Smart Campus: book halls, labs and equipment" },
+      { title: "Smart Campus Resource Management System" },
       {
         name: "description",
         content:
           "See which college halls, classrooms, labs and equipment are free, and request a booking.",
       },
-      { property: "og:title", content: "Smart Campus: book halls, labs and equipment" },
+      { property: "og:title", content: "Smart Campus Resource Management System" },
       {
         property: "og:description",
         content:
