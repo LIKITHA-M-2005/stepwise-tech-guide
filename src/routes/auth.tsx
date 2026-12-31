@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { lovable } from "@/integrations/lovable";
 import { supabase } from "@/integrations/supabase/client";
-import { userQuery } from "@/lib/api";
+import { signInWithUsername, userQuery } from "@/lib/api";
 import { pageHead } from "@/lib/head";
 
 const RETURN_KEY = "campus-return-to";
@@ -19,13 +19,13 @@ export const Route = createFileRoute("/auth")({
     const redirect = safePath(search["redirect"]);
     return redirect ? { redirect } : {};
   },
-  head: () => pageHead("Sign in | Smart Campus", "Sign in to request and follow bookings."),
+  head: () => pageHead("User login | Smart Campus", "Sign in to request and follow bookings."),
   component: Auth,
 });
 
 type Mode = "in" | "up" | "forgot";
 const titles: Record<Mode, string> = {
-  in: "Sign in",
+  in: "User login",
   up: "Create an account",
   forgot: "Reset your password",
 };
@@ -74,8 +74,14 @@ function Auth() {
     setError("");
     setNotice("");
     if (mode === "in") {
-      const { error: failure } = await supabase.auth.signInWithPassword({ email, password });
-      if (failure) setError(failure.message);
+      if (email.includes("@")) {
+        const { error: failure } = await supabase.auth.signInWithPassword({ email, password });
+        if (failure) setError(failure.message);
+      } else {
+        await signInWithUsername(email, password).catch((failure: Error) =>
+          setError(failure.message),
+        );
+      }
     } else if (mode === "up") {
       const { data, error: failure } = await supabase.auth.signUp({
         email,
@@ -100,6 +106,11 @@ function Auth() {
   return (
     <div className="mx-auto max-w-sm px-4 py-14">
       <h1 className="text-3xl">{titles[mode]}</h1>
+      {mode === "in" && (
+        <p className="mt-2 text-muted-foreground">
+          For students and faculty: request a resource and follow your bookings.
+        </p>
+      )}
       {mode !== "forgot" && (
         <>
           <div className="mt-7 grid gap-3">
@@ -159,12 +170,13 @@ function Auth() {
           </div>
         )}
         <div className="space-y-1.5">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">{mode === "in" ? "Email or username" : "Email"}</Label>
           <Input
             id="email"
-            type="email"
+            type={mode === "in" ? "text" : "email"}
             required
-            autoComplete="email"
+            autoCapitalize="none"
+            autoComplete={mode === "in" ? "username" : "email"}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
           />
@@ -194,7 +206,7 @@ function Auth() {
           </p>
         )}
         <Button type="submit" className="h-10 w-full" disabled={busy}>
-          {mode === "forgot" ? "Send reset link" : titles[mode]}
+          {mode === "in" ? "Sign in" : mode === "up" ? "Create account" : "Send reset link"}
         </Button>
       </form>
       <div className="mt-4 flex justify-between">
@@ -211,6 +223,11 @@ function Auth() {
           </Button>
         )}
       </div>
+      {mode === "in" && (
+        <Button asChild variant="link" className="px-0">
+          <Link to="/admin-login">Administrator? Go to admin login</Link>
+        </Button>
+      )}
     </div>
   );
 }

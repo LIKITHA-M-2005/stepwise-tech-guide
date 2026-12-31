@@ -67,6 +67,16 @@ export const resourceSchema = z.object({
 });
 export type ResourceInput = z.infer<typeof resourceSchema>;
 
+/** The two demo logins from the workshop guide. */
+export const usernameSchema = z.object({
+  username: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .pipe(z.enum(["admin", "student"], "Wrong username or password.")),
+});
+export type Username = z.infer<typeof usernameSchema>["username"];
+
 export const decisionSchema = z.object({ status: z.enum(["Approved", "Rejected"]) });
 
 export function toMinutes(value: string) {

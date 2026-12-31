@@ -84,6 +84,28 @@ export type Database = {
           },
         ]
       }
+      login_accounts: {
+        Row: {
+          email: string
+          password_version: string
+          user_id: string
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+          password_version: string
+          user_id: string
+          username: string
+        }
+        Update: {
+          email?: string
+          password_version?: string
+          user_id?: string
+          username?: string
+        }
+        Relationships: []
+      }
       resources: {
         Row: {
           capacity: number

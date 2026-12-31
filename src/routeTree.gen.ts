@@ -11,12 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedMyBookingsRouteImport } from './routes/_authenticated/my-bookings'
 import { Route as ApiAvailabilityRouteImport } from './routes/api/availability'
+import { Route as ApiLoginRouteImport } from './routes/api/login'
 import { Route as BookResourceIdRouteImport } from './routes/book.$resourceId'
 import { Route as ApiAdminSummaryRouteImport } from './routes/api/admin/summary'
 import { Route as ApiBookingsIndexRouteImport } from './routes/api/bookings/index'
@@ -36,6 +38,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin-login',
+  path: '/admin-login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -66,6 +73,11 @@ const AuthenticatedMyBookingsRoute = AuthenticatedMyBookingsRouteImport.update({
 const ApiAvailabilityRoute = ApiAvailabilityRouteImport.update({
   id: '/api/availability',
   path: '/api/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLoginRoute = ApiLoginRouteImport.update({
+  id: '/api/login',
+  path: '/api/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookResourceIdRoute = BookResourceIdRouteImport.update({
@@ -128,12 +140,14 @@ const ApiAdminBookingsIdDecisionRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/my-bookings': typeof AuthenticatedMyBookingsRoute
   '/api/availability': typeof ApiAvailabilityRoute
+  '/api/login': typeof ApiLoginRoute
   '/book/$resourceId': typeof BookResourceIdRoute
   '/api/admin/summary': typeof ApiAdminSummaryRoute
   '/api/bookings/mine': typeof ApiBookingsMineRoute
@@ -148,12 +162,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/my-bookings': typeof AuthenticatedMyBookingsRoute
   '/api/availability': typeof ApiAvailabilityRoute
+  '/api/login': typeof ApiLoginRoute
   '/book/$resourceId': typeof BookResourceIdRoute
   '/api/admin/summary': typeof ApiAdminSummaryRoute
   '/api/bookings/mine': typeof ApiBookingsMineRoute
@@ -170,12 +186,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/my-bookings': typeof AuthenticatedMyBookingsRoute
   '/api/availability': typeof ApiAvailabilityRoute
+  '/api/login': typeof ApiLoginRoute
   '/book/$resourceId': typeof BookResourceIdRoute
   '/api/admin/summary': typeof ApiAdminSummaryRoute
   '/api/bookings/mine': typeof ApiBookingsMineRoute
@@ -192,12 +210,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin-login'
     | '/auth'
     | '/reset-password'
     | '/resources'
     | '/admin'
     | '/my-bookings'
     | '/api/availability'
+    | '/api/login'
     | '/book/$resourceId'
     | '/api/admin/summary'
     | '/api/bookings/mine'
@@ -212,12 +232,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin-login'
     | '/auth'
     | '/reset-password'
     | '/resources'
     | '/admin'
     | '/my-bookings'
     | '/api/availability'
+    | '/api/login'
     | '/book/$resourceId'
     | '/api/admin/summary'
     | '/api/bookings/mine'
@@ -233,12 +255,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/admin-login'
     | '/auth'
     | '/reset-password'
     | '/resources'
     | '/_authenticated/admin'
     | '/_authenticated/my-bookings'
     | '/api/availability'
+    | '/api/login'
     | '/book/$resourceId'
     | '/api/admin/summary'
     | '/api/bookings/mine'
@@ -255,10 +279,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
   ApiAvailabilityRoute: typeof ApiAvailabilityRoute
+  ApiLoginRoute: typeof ApiLoginRoute
   BookResourceIdRoute: typeof BookResourceIdRoute
   ApiAdminSummaryRoute: typeof ApiAdminSummaryRoute
   ApiBookingsMineRoute: typeof ApiBookingsMineRoute
@@ -286,6 +312,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-login': {
+      id: '/admin-login'
+      path: '/admin-login'
+      fullPath: '/admin-login'
+      preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -328,6 +361,13 @@ declare module '@tanstack/react-router' {
       path: '/api/availability'
       fullPath: '/api/availability'
       preLoaderRoute: typeof ApiAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/login': {
+      id: '/api/login'
+      path: '/api/login'
+      fullPath: '/api/login'
+      preLoaderRoute: typeof ApiLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book/$resourceId': {
@@ -426,10 +466,12 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
   ApiAvailabilityRoute: ApiAvailabilityRoute,
+  ApiLoginRoute: ApiLoginRoute,
   BookResourceIdRoute: BookResourceIdRoute,
   ApiAdminSummaryRoute: ApiAdminSummaryRoute,
   ApiBookingsMineRoute: ApiBookingsMineRoute,

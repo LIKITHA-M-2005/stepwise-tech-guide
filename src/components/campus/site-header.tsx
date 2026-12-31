@@ -7,8 +7,9 @@ import { userQuery } from "@/lib/api";
 const links = [
   { to: "/resources", label: "Resources" },
   { to: "/my-bookings", label: "My bookings" },
-  { to: "/admin", label: "Admin" },
 ] as const;
+const linkClass = "border-b-2 border-transparent py-2 text-board-muted hover:text-board-foreground";
+const activeProps = { className: "border-busy! text-board-foreground!" };
 
 export function SiteHeader() {
   const { data: user } = useQuery(userQuery);
@@ -34,24 +35,31 @@ export function SiteHeader() {
           className="order-last flex w-full gap-5 text-sm font-medium sm:order-none sm:w-auto"
         >
           {links.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className="border-b-2 border-transparent py-2 text-board-muted hover:text-board-foreground"
-              activeProps={{ className: "border-busy! text-board-foreground!" }}
-            >
+            <Link key={link.to} to={link.to} className={linkClass} activeProps={activeProps}>
               {link.label}
             </Link>
           ))}
+          <Link
+            to={user ? "/admin" : "/admin-login"}
+            className={linkClass}
+            activeProps={activeProps}
+          >
+            Admin
+          </Link>
         </nav>
         {user ? (
           <Button variant="secondary" size="sm" onClick={signOut} title={user.email}>
             Sign out
           </Button>
         ) : (
-          <Button variant="secondary" size="sm" asChild>
-            <Link to="/auth">Sign in</Link>
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="secondary" size="sm" asChild>
+              <Link to="/auth">User login</Link>
+            </Button>
+            <Button size="sm" asChild className="bg-busy text-busy-foreground hover:bg-busy/90">
+              <Link to="/admin-login">Admin login</Link>
+            </Button>
+          </div>
         )}
       </div>
     </header>

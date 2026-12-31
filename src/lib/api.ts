@@ -27,6 +27,17 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
   return result as T;
 }
 
+/** The auth system checks the password; the API only looks up the email behind the username. */
+export async function signInWithUsername(username: string, password: string) {
+  const { email } = await api<{ email: string }>("/login", "POST", { username });
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    throw new Error(
+      error.code === "invalid_credentials" ? "Wrong username or password." : error.message,
+    );
+  }
+}
+
 const retry = (count: number, error: Error) =>
   !(error instanceof ApiError && error.status < 500) && count < 2;
 

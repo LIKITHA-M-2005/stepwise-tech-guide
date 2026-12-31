@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ResourceManager } from "@/components/campus/resource-manager";
@@ -24,9 +24,11 @@ function Admin() {
     return (
       <Page
         title="Administrators only"
-        intro={`You are signed in as ${user.email ?? "a student or faculty member"}, which cannot approve bookings. Sign out and use the administrator account.`}
+        intro={`You are signed in as ${user.email ?? "a student or faculty member"}, which cannot approve bookings. Use the admin login instead.`}
       >
-        {null}
+        <Button asChild>
+          <Link to="/admin-login">Admin login</Link>
+        </Button>
       </Page>
     );
   }

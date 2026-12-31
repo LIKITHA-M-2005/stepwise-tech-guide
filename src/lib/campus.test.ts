@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookingSchema, overlaps } from "./campus";
+import { bookingSchema, overlaps, usernameSchema } from "./campus";
 
 const approved = { start_time: "10:00", end_time: "11:00" };
 
@@ -20,5 +20,12 @@ describe("booking rules", () => {
     expect(
       bookingSchema.safeParse({ ...booking, start_time: "11:00", end_time: "11:00" }).success,
     ).toBe(false);
+  });
+});
+
+describe("demo logins", () => {
+  it("accepts only the admin and student usernames", () => {
+    expect(usernameSchema.safeParse({ username: " Admin " }).data?.username).toBe("admin");
+    expect(usernameSchema.safeParse({ username: "teacher" }).success).toBe(false);
   });
 });
