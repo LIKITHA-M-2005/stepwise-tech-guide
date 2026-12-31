@@ -8,6 +8,12 @@ const ACCOUNTS = {
   student: { secret: "STUDENT_PASSWORD", minLength: 8, name: "Demo Student" },
 } as const;
 
+function explain(error: Error & { code?: string | undefined }, username: Username) {
+  return error.code === "weak_password"
+    ? new HttpError(503, `The ${username} password is too easy to guess. Save a stronger one.`)
+    : error;
+}
+
 async function createAccount(username: Username, password: string, name: string) {
   const create = (email: string) =>
     supabaseAdmin.auth.admin.createUser({
@@ -21,7 +27,7 @@ async function createAccount(username: Username, password: string, name: string)
   if (result.error?.code === "email_exists") {
     result = await create(`demo.${username}.${crypto.randomUUID().slice(0, 8)}@example.com`);
   }
-  if (result.error) throw result.error;
+  if (result.error) throw explain(result.error, username);
   return result.data.user;
 }
 
@@ -46,7 +52,7 @@ export async function prepareAccount(username: Username) {
 
   if (saved) {
     const { error } = await supabaseAdmin.auth.admin.updateUserById(saved.user_id, { password });
-    if (error) throw error;
+    if (error) throw explain(error, username);
     unwrap(
       await supabaseAdmin
         .from("login_accounts")
