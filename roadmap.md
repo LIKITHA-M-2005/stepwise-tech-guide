@@ -7,3 +7,5 @@
 - [ ] Full run with two real accounts: waits on the demo passwords
 - [x] Explain each step and its technology
 - [x] Use the PDF title on the home page
+- [x] Admin login accepts the owner's own Google or email account
+- [ ] Make the project owner the admin: waits on her email address

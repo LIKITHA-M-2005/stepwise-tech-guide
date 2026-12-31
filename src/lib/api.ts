@@ -27,6 +27,9 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
   return result as T;
 }
 
+/** Where to go after a sign-in that leaves the page, kept in sessionStorage. */
+export const RETURN_KEY = "campus-return-to";
+
 /** The auth system checks the password; the API only looks up the email behind the username. */
 export async function signInWithUsername(username: string, password: string) {
   const { email } = await api<{ email: string }>("/login", "POST", { username });
